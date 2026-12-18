@@ -1,0 +1,23 @@
+{
+  "name": "linh-nguyen-van-portfolio",
+  "version": "1.0.0",
+  "description": "Professional portfolio for Linh Nguyen Van — AI Engineer, Software Engineer & Full-Stack Developer, built with HTML5, modular SCSS, and a basic verification harness.",
+  "scripts": {
+    "build:css": "sass src/scss/main.scss assets/css/main.css --style=compressed --source-map",
+    "watch:css": "sass src/scss/main.scss assets/css/main.css --watch --source-map",
+    "verify": "node scripts/verify.mjs",
+    "build": "npm run build:css && npm run verify"
+  },
+  "keywords": [
+    "portfolio",
+    "html",
+    "scss",
+    "ai-engineer",
+    "full-stack"
+  ],
+  "author": "Linh Nguyen Van <nguyenvanlinh041298@gmail.com>",
+  "license": "MIT",
+  "devDependencies": {
+    "sass": "^1.83.0"
+  }
+}

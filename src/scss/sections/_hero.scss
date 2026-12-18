@@ -1,0 +1,83 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.hero {
+  position: relative;
+  padding-block: 4.5rem 4rem;
+
+  @include respond-up(md) {
+    padding-block: 6rem 5rem;
+  }
+
+  &__grid {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+
+    @include respond-up(lg) {
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem;
+    }
+  }
+
+  &__eyebrow {
+    margin-bottom: 1.25rem;
+  }
+
+  &__title {
+    font-size: clamp(2.25rem, 4.8vw, 3.6rem);
+    line-height: 1.1;
+    margin-bottom: 0.75rem;
+
+    span {
+      background: linear-gradient(120deg, var(--accent-primary), var(--accent-secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+  }
+
+  &__role {
+    font-family: $font-mono;
+    font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+    color: var(--text-secondary);
+    margin-bottom: 1.35rem;
+  }
+
+  &__summary {
+    max-width: 600px;
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+  }
+
+  &__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-bottom: 2.25rem;
+  }
+
+  &__metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-subtle);
+    max-width: 540px;
+  }
+
+  &__metric {
+    &-value {
+      font-family: $font-display;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    &-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+  }
+}

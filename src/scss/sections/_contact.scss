@@ -1,0 +1,70 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.contact-box {
+  @include card-surface;
+  padding: 2rem;
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+
+  @include respond-up(md) {
+    padding: 2.75rem;
+    grid-template-columns: 1.2fr 0.8fr;
+  }
+
+  &:hover {
+    transform: none;
+  }
+
+  &__title {
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+    margin-bottom: 0.75rem;
+  }
+
+  &__desc {
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  &__details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 1.25rem;
+    border-radius: $radius-md;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-subtle);
+  }
+
+  &__row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+
+    &-label {
+      font-family: $font-mono;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    &-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      word-break: break-word;
+
+      &:hover {
+        color: var(--accent-primary);
+      }
+    }
+  }
+}

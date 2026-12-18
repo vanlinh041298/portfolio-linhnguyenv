@@ -1,0 +1,53 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: $font-display;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.section-header {
+  margin-bottom: 2.5rem;
+
+  &__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: $font-mono;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-primary);
+    margin-bottom: 0.65rem;
+
+    &::before {
+      content: '';
+      width: 18px;
+      height: 2px;
+      background: var(--accent-primary);
+      border-radius: $radius-pill;
+    }
+  }
+
+  &__title {
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    margin-bottom: 0.6rem;
+  }
+
+  &__subtitle {
+    max-width: 640px;
+    color: var(--text-secondary);
+    font-size: 1rem;
+  }
+}
+
+.mono {
+  font-family: $font-mono;
+}

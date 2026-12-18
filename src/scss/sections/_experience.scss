@@ -1,0 +1,42 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+
+  @include respond-up(md) {
+    padding-left: 2rem;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent-primary), var(--accent-secondary), transparent);
+    }
+  }
+
+  &__item {
+    position: relative;
+
+    @include respond-up(md) {
+      &::before {
+        content: '';
+        position: absolute;
+        left: -2rem;
+        top: 1.65rem;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--bg-primary);
+        border: 3px solid var(--accent-primary);
+        box-shadow: 0 0 0 4px var(--accent-glow);
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.site-footer {
+  border-top: 1px solid var(--border-subtle);
+  padding-block: 2.25rem;
+  background: var(--bg-secondary);
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+
+    @include respond-up(md) {
+      flex-direction: row;
+      text-align: left;
+    }
+  }
+
+  &__copy {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+  }
+
+  &__links {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+
+    a {
+      transition: color $transition-fast;
+      @include focus-ring;
+
+      &:hover {
+        color: var(--accent-primary);
+      }
+    }
+  }
+}

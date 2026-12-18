@@ -1,0 +1,31 @@
+@use '../abstracts/variables' as *;
+
+.cert-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.cert-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.15rem;
+  border-radius: $radius-md;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+
+  &__name {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+  }
+
+  &__issuer {
+    font-family: $font-mono;
+    font-size: 0.78rem;
+    color: var(--accent-secondary);
+    margin-top: 0.2rem;
+  }
+}
